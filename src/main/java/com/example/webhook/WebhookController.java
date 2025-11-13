@@ -22,9 +22,8 @@ public class WebhookController {
 
     private static final Logger logger = LoggerFactory.getLogger(WebhookController.class);
 
-    // Public key in base64 format (same as TypeScript/Go examples)
-    private static final String PUBLIC_KEY_BASE64 = "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA8qeBXA2NacjHDZpuVNDjeAdkkVKjAHKAa3ES8GFVfo41Ao0HQGMxYCh80uZV8lReOzXCpblctaCC1zKlX1NWkWkWAKyq8cER7IOVSC9H6O6bj8XaDOSARSu4r9YS4gQ0ZC6UTvLfDr4U1HuSGLnmv3xjRJJV0zb8pB3yUzptRNhVTf6NUStH+tlxdD4HFVkdywxby3HLsJSlRFR1U8JuoYCw1nm6PF6RaUMA36WFVGcuUFlmhVNJl9xJPbZiRWh+DhO1XGwzcEsiv5VZ+qnllTnb5PUIXO/NxJxk5AakYyGlwT4+FZggnOegf3UXGT8qwpvgYPVf3TiuTWzMVG60C0ceo9pALDfWVGS3P0y02+V/Hk3pSAyPoeQzURzEhfXzmmND0imf9aS1CN+GvXiiye4dkzue6B0kUb4wcgdncK7bRmDt40rvVMljoFh+MGDaRsG3va+h/dmayXXc7YzrxNklnd/K+ZMDpVY3P+1gm9Vy9G8rYnhdCBZx6yKrLgYTjNpKgFsCAAIM9EG8xwHx5izCmXrn76l3aimJA+gfnxaXz2zazOKZNd5Yd9tLGcW9fWupV6mZ0UyfQYEDqUJUHjrfiFeNNIKvoc1Qxg2bFgH+Re+KbdBEcTZ3xio4wH8CYma6mgfnU9Lw1BeiUoVn6sUJajs3Chec+IQGzoOznqkCAwEAAQ==";
-    
+    // Public key in base64 format
+    private static final String PUBLIC_KEY_BASE64 = System.getenv("WEBHOOK_PUBLIC_KEY");
     // 5 minute grace period for timestamp validation (in seconds)
     private static final long TIMESTAMP_GRACE_SECONDS = 5 * 60;
     
